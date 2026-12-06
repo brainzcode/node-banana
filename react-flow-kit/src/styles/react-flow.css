@@ -1,0 +1,266 @@
+/**
+ * React Flow Kit - Styles
+ *
+ * Custom styles for React Flow canvas, nodes, handles, and edges.
+ * Import this file in your app's global CSS or layout.
+ *
+ * Usage with Tailwind:
+ *   @import "./react-flow.css";
+ *
+ * Or in your layout/page:
+ *   import "@/lib/react-flow-kit/styles/react-flow.css";
+ */
+
+/* ============================================================================
+   CSS VARIABLES
+   ============================================================================ */
+
+:root {
+  /* Background colors */
+  --rf-background: #0a0a0a;
+  --rf-foreground: #fafafa;
+  --rf-canvas-bg: #171717;
+
+  /* Handle colors by type */
+  --rf-handle-color-image: #10b981;
+  --rf-handle-color-text: #3b82f6;
+  --rf-handle-color-default: #94a3b8;
+
+  /* Node colors */
+  --rf-node-bg: #262626;
+  --rf-node-border: #404040;
+  --rf-node-border-selected: #3b82f6;
+
+  /* Edge colors */
+  --rf-edge-color: #94a3b8;
+  --rf-edge-color-selected: #3b82f6;
+}
+
+/* ============================================================================
+   REACT FLOW CANVAS
+   ============================================================================ */
+
+.react-flow {
+  /* Prevent browser back/forward swipe navigation when panning */
+  overscroll-behavior-x: none;
+  touch-action: none;
+  background: var(--rf-canvas-bg);
+}
+
+.react-flow__node {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Remove default styling for output nodes */
+.react-flow__node-output {
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================================
+   HANDLES
+   ============================================================================ */
+
+/* Base handle styles */
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  background: var(--rf-handle-color-default);
+}
+
+/* Larger invisible hit area for easier clicking, especially when zoomed out */
+.react-flow__handle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.react-flow__handle-left {
+  left: -5px;
+}
+
+.react-flow__handle-right {
+  right: -5px;
+}
+
+/* Handle colors by type (using data attributes) */
+.react-flow__handle[data-handletype="image"] {
+  background: var(--rf-handle-color-image);
+}
+
+.react-flow__handle[data-handletype="text"] {
+  background: var(--rf-handle-color-text);
+}
+
+/* ============================================================================
+   EDGES
+   ============================================================================ */
+
+.react-flow__edge-path {
+  stroke: var(--rf-edge-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--rf-edge-color-selected);
+}
+
+/* ============================================================================
+   RESIZE CONTROLS
+   ============================================================================ */
+
+/* Hide resize handles but show resize cursor on edges */
+.react-flow__resize-control {
+  opacity: 0 !important;
+  pointer-events: auto !important;
+}
+
+.react-flow__resize-control.left,
+.react-flow__resize-control.right {
+  cursor: ew-resize !important;
+  width: 8px !important;
+}
+
+.react-flow__resize-control.top,
+.react-flow__resize-control.bottom {
+  cursor: ns-resize !important;
+  height: 8px !important;
+}
+
+.react-flow__resize-control.top.left,
+.react-flow__resize-control.bottom.right {
+  cursor: nwse-resize !important;
+}
+
+.react-flow__resize-control.top.right,
+.react-flow__resize-control.bottom.left {
+  cursor: nesw-resize !important;
+}
+
+/* ============================================================================
+   CONTROLS (Dark Theme)
+   ============================================================================ */
+
+.react-flow__controls {
+  background: #262626 !important;
+  border: 1px solid #404040 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+.react-flow__controls-button {
+  background: #262626 !important;
+  border-bottom: 1px solid #404040 !important;
+}
+
+.react-flow__controls-button svg {
+  fill: #d4d4d4 !important;
+}
+
+.react-flow__controls-button svg path {
+  fill: #d4d4d4 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #404040 !important;
+}
+
+.react-flow__controls-button:hover svg,
+.react-flow__controls-button:hover svg path {
+  fill: #fafafa !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+/* ============================================================================
+   SELECTION
+   ============================================================================ */
+
+/* Make multi-selection box pass through pointer events */
+.react-flow__nodesselection-rect {
+  pointer-events: none !important;
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+/* Edge pulse animation for loading state */
+@keyframes flowPulse {
+  0% {
+    stroke-dashoffset: 50;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Fan animation for image history */
+@keyframes fanEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translate(0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate(var(--fan-x), var(--fan-y));
+  }
+}
+
+@keyframes fanExit {
+  0% {
+    opacity: 1;
+    transform: scale(1) translate(var(--fan-x), var(--fan-y));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3) translate(0, 0);
+  }
+}
+
+.animate-fan-enter {
+  animation: fanEnter 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-fan-exit {
+  animation: fanExit 0.15s ease-in forwards;
+}
+
+/* ============================================================================
+   CUSTOM SCROLLBAR (Dark Theme)
+   ============================================================================ */
+
+.react-flow ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.react-flow ::-webkit-scrollbar-track {
+  background: #262626;
+  border-radius: 4px;
+}
+
+.react-flow ::-webkit-scrollbar-thumb {
+  background: #525252;
+  border-radius: 4px;
+}
+
+.react-flow ::-webkit-scrollbar-thumb:hover {
+  background: #737373;
+}
